@@ -5,7 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
         'P3_32_outdoor_soccer_warmup_a', 'P5_44_indoor_rom', 
         'P4_37_outdoor_run_circle', 
         'RICH_LectureHall_009_021_reparingprojector1_cam_03', 
-        'P3_33_outdoor_soccer_warmup_b', 'west', 
+        'lindy_hop', 
+        'west', 'P3_33_outdoor_soccer_warmup_b', 
         'downtown_runForBus_00', 'outdoors_freestyle_01',
         'downtown_runForBus_01', 'downtown_enterShop_00', 
         // 'SinginintheRain2', 'P5_42_indoor_dancing', 
@@ -114,6 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'P5_44_indoor_rom': 2.0, 
         'downtown_runForBus_01': 2,
         'outdoors_freestyle_01': 1.25,
+        'lindy_hop': 0.8,
     };
     
     const targetDuration = 10;
