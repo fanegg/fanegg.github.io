@@ -197,6 +197,65 @@
     .social-links img {
       vertical-align: middle;
     }
+    .profile-pic {
+      border-radius: 50%;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      line-height: 0;
+      overflow: hidden;
+      transition: box-shadow 0.3s cubic-bezier(.25,.8,.25,1), transform 0.3s cubic-bezier(.25,.8,.25,1);
+    }
+    .profile-pic:hover {
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+      transform: scale(1.03) translateY(-3px);
+    }
+    .profile-pic img {
+      display: block;
+    }
+    .highlight-media-frame {
+      filter: drop-shadow(0 7px 14px rgba(0, 0, 0, 0.18));
+    }
+    .highlight-media-frame img,
+    .highlight-media-frame video {
+      display: block;
+    }
+    .project-media {
+      width: 160px;
+      aspect-ratio: var(--media-ratio, 1 / 1);
+      position: relative;
+      display: block;
+      line-height: 0;
+      overflow: hidden;
+    }
+    .project-media .two {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .project-media img,
+    .project-media video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: top left;
+    }
+    .project-media .two video {
+      height: 100%;
+      object-fit: cover;
+    }
+    .highlight-project {
+      background-color: #ffffd0;
+      margin: 10px auto;
+    }
     .project-links {
       display: flex;
       align-items: center;
@@ -217,6 +276,11 @@
       margin: 0;
       display: inline;
       font-weight: 800;
+    }
+    .graft-title {
+      display: inline-block;
+      max-width: 560px;
+      line-height: 1.18;
     }
     .feat2gs-title .orange {
       color: #E0933F;
@@ -240,6 +304,58 @@
     gtag('js', new Date());
     gtag('config', 'G-FVDSP8EYWQ');
   </script>
+  <script type="text/javascript">
+    function loadDeferredVideo(video) {
+      if (!video || video.dataset.loaded === "true") return;
+      const source = document.createElement("source");
+      source.src = video.dataset.src;
+      source.type = "video/mp4";
+      video.appendChild(source);
+      video.dataset.loaded = "true";
+      video.load();
+    }
+
+    function playDeferredVideo(video) {
+      loadDeferredVideo(video);
+      const playPromise = video && video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function() {});
+      }
+    }
+
+    function revealProjectVideo(container, video) {
+      if (!video || video.readyState >= 2) {
+        container.style.opacity = "1";
+        return;
+      }
+      container.style.opacity = "0";
+      if (video.dataset.revealBound === "true") return;
+      video.dataset.revealBound = "true";
+      video.addEventListener("loadeddata", function() {
+        if (container.dataset.hovering === "true") {
+          container.style.opacity = "1";
+        }
+      });
+    }
+
+    function project_video_start(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const video = container.querySelector("video");
+      container.dataset.hovering = "true";
+      if (video) playDeferredVideo(video);
+      revealProjectVideo(container, video);
+    }
+
+    function project_video_stop(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const video = container.querySelector("video");
+      container.dataset.hovering = "false";
+      if (video) video.pause();
+      container.style.opacity = "0";
+    }
+  </script>
   </head>
   <body>
   <table width="800" border="0" align="center" cellspacing="0" cellpadding="0">
@@ -259,28 +375,30 @@
           and have previously interned at <a href="https://ailab.tencent.com/ailab/en/index/">Tencent AI Lab</a>, working with <a href="https://xuanwangvc.github.io/">Xuan Wang</a>.
           I completed my M.S. at <a href="http://en.xjtu.edu.cn">Xi'an Jiaotong University</a> and my B.S. at <a href="https://en.xmu.edu.cn/">Xiamen University</a>.
         </p>
-        <p class="intro-text">I am thinking about how to readout and enhance human intelligence in world models to make life fun. 
+        <p class="intro-text">Building a living world of magic where anyone can play, interact naturally, and feel as if they truly live there.
+          <!-- I am thinking about how to readout and enhance human intelligence in world models to make life fun.  -->
           <!-- modeling 3D/4D worlds from casually captured real-world images and videos. -->
           As a Muggle dreaming of the Wizarding World, I feel so fortunate to create magic through what I am exploring on this journey.
           <p align=center class="social-links">
           <a href="mailto:faneggchen@gmail.com">Email</a> |
-          <a href="https://scholar.google.com/citations?user=M2hq1_UAAAAJ&hl=en">Google Scholar</a>|
+          <a href="https://scholar.google.com/citations?user=M2hq1_UAAAAJ&hl=en">Google Scholar</a> |
+          <a href="https://www.semanticscholar.org/author/Yue-Chen/2335112926">Semantic Scholar</a> |
           <a href="https://github.com/fanegg">GitHub</a> |
           <!-- <a href="https://twitter.com/faneggchen">Twitter</a>  -->
           <!-- <a href="mailto:faneggchen@gmail.com" target="_blank"><img src="https://img.shields.io/badge/Email-red?logo=Gmail&logoColor=white" alt="Email"></a>&nbsp
           <a href="https://scholar.google.com/citations?user=M2hq1_UAAAAJ&hl=en" target="_blank"><img src="https://img.shields.io/badge/Google-Scholar-blue?logo=Google%20Scholar" alt="Google Scholar"></a>&nbsp -->
           <!-- <a href="https://github.com/fanegg" target="_blank"><img src="https://img.shields.io/badge/GitHub-white?logo=GitHub&logoColor=black&style=flat" alt="GitHub"></a> | -->
           <a href="https://twitter.com/faneggchen" target="_blank"><img src="https://img.shields.io/badge/@faneggchen-black?logo=X&style=flat" alt="X"></a> 
-          <a href="https://bsky.app/profile/fanegg.bsky.social" target="_blank"><img src="https://img.shields.io/badge/Bluesky-0285FF?logo=bluesky&logoColor=fff&style=flat" alt="Bluesky"></a>
+          <!-- <a href="https://bsky.app/profile/fanegg.bsky.social" target="_blank"><img src="https://img.shields.io/badge/Bluesky-0285FF?logo=bluesky&logoColor=fff&style=flat" alt="Bluesky"></a> -->
         </p>
         </td>
         <td width="33%">
           <a href="img/yue4o.png">
-            <div class="one" style="width:100%; height:auto; position:relative;">
+            <div class="one profile-pic" style="width:100%; height:auto; position:relative;">
               <div class="two" id='avatar_image' style="width:100%; height:auto; position:absolute; top:0; left:0;">
-                <img src="img/yue4o_resize.png" width="100%" alt="alternative headshot" style="border-radius: 50%; aspect-ratio: 1/1; object-fit: cover;">
+                <img src="img/yue4o_resize.jpg" width="100%" alt="alternative headshot" decoding="async" style="border-radius: 50%; aspect-ratio: 1/1; object-fit: cover;">
               </div>
-              <img src='img/fanegg.jpg' width="100%" alt="headshot" style="border-radius: 50%; aspect-ratio: 1/1; object-fit: cover;">
+              <img src='img/fanegg.jpg' width="100%" alt="headshot" decoding="async" style="border-radius: 50%; aspect-ratio: 1/1; object-fit: cover;">
             </div>
           </a>
           <script type="text/javascript">
@@ -309,34 +427,78 @@
       </table>
 
       <table width="105%" align="center" border="0" cellspacing="0" cellpadding="20" >
-        <tr onmouseout="human3r_stop()" onmouseover="human3r_start()" style="height:100%">
+        <tr onmouseout="graft_stop()" onmouseover="graft_start()" style="height:100%">
           <td style="padding:10px 20px;width:25%;vertical-align:middle;height:100%">
-            <div class="one" style="display:flex;align-items:center;height:100%">
-              <div class="two" id='human3r_image'><video  width=100% height=100%  muted autoplay loop playsinline>
-              <source src="img/project/human3r.mp4" type="video/mp4">
+            <div class="one project-media" style="--media-ratio: 640 / 548;">
+              <div class="two" id='graft_image'><video width=100% height=100% muted loop playsinline preload="none" data-src="img/project/graft.mp4" poster="img/project/graft.jpg">
               Your browser does not support the video tag.
               </video></div>
-              <img src='img/project/human3r.jpg' width="160">
+              <img src='img/project/graft.jpg' width="160" loading="lazy" decoding="async">
+            </div>
+            <script type="text/javascript">
+              function graft_start() {
+                project_video_start('graft_image');
+              }
+
+              function graft_stop() {
+                project_video_stop('graft_image');
+              }
+              graft_stop()
+            </script>
+          </td>
+          <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
+            <a href="https://pradyumnaym.github.io/graft/">
+              <img src="img/project/graft_icon.png" style="height:20px; vertical-align:bottom; margin-right:0px;" loading="lazy" decoding="async">
+              <papertitle>GRAFT: Geometric Refinement and Fitting Transformer for Human Scene Reconstruction</papertitle>
+            </a>
+            <br>
+            <a href="https://pradyumnaym.github.io/">Pradyumna YM</a>,
+            <a href="https://yuxuan-xue.com/">Yuxuan Xue†</a>,
+            <strong>Yue Chen</strong>,
+            <a href="https://virtualhumans.mpi-inf.mpg.de/people/Kister.html">Nikita Kister</a>,
+            <a href="https://istvansarandi.com/">Istv&aacute;n S&aacute;r&aacute;ndi</a>,
+            <a href="https://virtualhumans.mpi-inf.mpg.de/people/pons-moll.html">Gerard Pons-Moll</a>
+            <br>
+            <i>arXiv, 2026</i>
+            <br>
+            <div align=center class="project-links">
+              <a href="https://pradyumnaym.github.io/graft/">project page</a> |
+              <a href="https://arxiv.org/abs/2604.19624">arXiv</a> |
+              <a href="https://github.com/pradyumnaym/graft">code</a>
+            </div>
+            <p>A feed-forward optimizer for human-scene interaction.</p>
+          </td>
+        </tr>
+      </table>
+
+      <table class="highlight-project" width="105%" align="center" border="0" cellspacing="0" cellpadding="20" >
+        <tr onmouseout="human3r_stop()" onmouseover="human3r_start()" style="height:100%">
+          <td style="padding:10px 20px;width:25%;vertical-align:middle;height:100%">
+            <div class="one project-media highlight-media-frame" style="--media-ratio: 1264 / 1068;">
+              <div class="two" id='human3r_image'><video width=100% height=100% muted loop playsinline preload="none" data-src="img/project/human3r.mp4" poster="img/project/human3r.jpg">
+              Your browser does not support the video tag.
+              </video></div>
+              <img src='img/project/human3r.jpg' width="160" loading="lazy" decoding="async">
             </div>
             <script type="text/javascript">
               function human3r_start() {
-                document.getElementById('human3r_image').style.opacity = "1";
+                project_video_start('human3r_image');
               }
 
               function human3r_stop() {
-                document.getElementById('human3r_image').style.opacity = "0";
+                project_video_stop('human3r_image');
               }
               human3r_stop()
             </script>
           </td>
           <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
             <a href="https://fanegg.github.io/Human3R/">
-              <img src="img/project/human3r_icon.png" style="height:20px; vertical-align:bottom; margin-right:0px;">
+              <img src="img/project/human3r_icon.png" style="height:20px; vertical-align:bottom; margin-right:0px;" loading="lazy" decoding="async">
               <papertitle>Human3R: Everyone Everywhere All at Once</papertitle>
             </a>
             <br>
             <strong>Yue Chen</strong>,
-            <a href="https://rover-xingyu.github.io/">Xingyu Chen⚑</a>,
+            <a href="https://rover-xingyu.github.io/">Xingyu Chen</a>,
             <a href="https://yuxuan-xue.com/">Yuxuan Xue</a>,
             <a href="https://apchenstu.github.io/">Anpei Chen</a>,
             <a href="https://xiuyuliang.cn/">Yuliang Xiu†</a>,
@@ -347,7 +509,7 @@
             <div align=center class="project-links">
               <a href="https://fanegg.github.io/Human3R/">project page</a> |
               <a href="https://arxiv.org/abs/2510.06219">arXiv</a> |
-              <a href="https://fanegg.github.io/Human3R/interactive.html" target="_blank"><img src="https://img.shields.io/badge/%20Interactive-Demo-C27185" alt="Demo"></a>
+              <a href="https://fanegg.github.io/Human3R/interactive.html" target="_blank"><img src="https://img.shields.io/badge/%20Interactive-Demo-C27185" alt="Demo" loading="lazy" decoding="async"></a>
               <iframe
               src="https://ghbtns.com/github-btn.html?user=fanegg&repo=Human3R&type=star&count=true&size=small"
               frameborder="0"
@@ -356,35 +518,34 @@
               height="20"
               ></iframe>
             </div>
-            <p>Online human-scene reconstruction in One model, One stage.</p>
+            <p>Online human-scene reconstruction in one model, one stage.</p>
           </td>
         </tr> 
       </table>
 
-      <table width="105%" align="center" border="0" cellspacing="0" cellpadding="20" >
+      <table class="highlight-project" width="105%" align="center" border="0" cellspacing="0" cellpadding="20" >
         <tr onmouseout="ttt3r_stop()" onmouseover="ttt3r_start()" style="height:100%">
           <td style="padding:10px 20px;width:25%;vertical-align:middle;height:100%">
-            <div class="one" style="display:flex;align-items:center;height:100%">
-              <div class="two" id='ttt3r_image'><video  width=100% height=100% muted autoplay loop playsinline>
-              <source src="img/project/ttt3r.mp4" type="video/mp4">
+            <div class="one project-media highlight-media-frame" style="--media-ratio: 480 / 416;">
+              <div class="two" id='ttt3r_image'><video width=100% height=100% muted loop playsinline preload="none" data-src="img/project/ttt3r.mp4" poster="img/project/ttt3r.jpg">
               Your browser does not support the video tag.
               </video></div>
-              <img src='img/project/ttt3r.jpg' width="160">
+              <img src='img/project/ttt3r.jpg' width="160" loading="lazy" decoding="async">
             </div>
             <script type="text/javascript">
               function ttt3r_start() {
-                document.getElementById('ttt3r_image').style.opacity = "1";
+                project_video_start('ttt3r_image');
               }
 
               function ttt3r_stop() {
-                document.getElementById('ttt3r_image').style.opacity = "0";
+                project_video_stop('ttt3r_image');
               }
               ttt3r_stop()
             </script>
           </td>
           <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
             <a href="https://rover-xingyu.github.io/TTT3R">
-              <img src="img/project/ttt3r_icon.png" style="height:20px; vertical-align:bottom; margin-right:0px;">
+              <img src="img/project/ttt3r_icon.png" style="height:20px; vertical-align:bottom; margin-right:0px;" loading="lazy" decoding="async">
               <papertitle>TTT3R: 3D Reconstruction as Test-Time Training</papertitle>
             </a>
             <br>
@@ -412,23 +573,22 @@
         </tr> 
       </table>
 
-      <table width="105%" align="center" border="0" cellspacing="0" cellpadding="20" >
+      <table class="highlight-project" width="105%" align="center" border="0" cellspacing="0" cellpadding="20" >
         <tr onmouseout="easi3r_stop()" onmouseover="easi3r_start()" style="height:100%">
           <td style="padding:10px 20px;width:25%;vertical-align:middle;height:100%">
-            <div class="one" style="display:flex;align-items:center;height:100%">
-              <div class="two" id='easi3r_image'><video  width=100% height=100% muted autoplay loop playsinline>
-              <source src="img/project/Easi3R.mp4" type="video/mp4">
+            <div class="one project-media highlight-media-frame" style="--media-ratio: 1080 / 924;">
+              <div class="two" id='easi3r_image'><video width=100% height=100% muted loop playsinline preload="none" data-src="img/project/Easi3R.mp4?v=20260513a" poster="img/project/Easi3R.jpg?v=20260513a">
               Your browser does not support the video tag.
               </video></div>
-              <img src='img/project/Easi3R.jpg' width="160">
+              <img src='img/project/Easi3R.jpg?v=20260513a' width="160" loading="lazy" decoding="async">
             </div>
             <script type="text/javascript">
               function easi3r_start() {
-                document.getElementById('easi3r_image').style.opacity = "1";
+                project_video_start('easi3r_image');
               }
 
               function easi3r_stop() {
-                document.getElementById('easi3r_image').style.opacity = "0";
+                project_video_stop('easi3r_image');
               }
               easi3r_stop()
             </script>
@@ -449,7 +609,7 @@
             <div align=center class="project-links">
               <a href="https://easi3r.github.io/">project page</a> |
               <a href="https://arxiv.org/abs/2503.24391">arXiv</a> |
-              <a href="https://easi3r.github.io/interactive.html" target="_blank"><img src="https://img.shields.io/badge/%20Interactive-Demo-BD816A" alt="Demo"></a>
+              <a href="https://easi3r.github.io/interactive.html" target="_blank"><img src="https://img.shields.io/badge/%20Interactive-Demo-BD816A" alt="Demo" loading="lazy" decoding="async"></a>
               <iframe
               src="https://ghbtns.com/github-btn.html?user=Inception3D&repo=Easi3R&type=star&count=true&size=small"
               frameborder="0"
@@ -463,7 +623,7 @@
         </tr> 
       </table>
 
-      <table width="105%" align="center" border="0" cellspacing="0" cellpadding="20" >
+      <table class="highlight-project" width="105%" align="center" border="0" cellspacing="0" cellpadding="20" >
         <tr onmouseout="feat2gs_stop()" onmouseover="feat2gs_start()" style="height:100%">
           <td style="padding:10px 20px;width:25%;vertical-align:middle;height:100%">
             <div class="one" style="display:flex;align-items:center;height:100%">
@@ -649,7 +809,7 @@
       <table width="105%" align="center" border="0" cellspacing="0" cellpadding="20" >
         <tr>
           <td style="padding:10px 20px;width:25%;vertical-align:middle;height:100%">
-            <img src='img/project/proca1.jpg' width="160">
+            <img src='img/project/proca1.jpg' width="160" loading="lazy" decoding="async">
           </td>
           <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
             <a href="https://ieeexplore.ieee.org/abstract/document/10160506">
@@ -675,20 +835,19 @@
         <table width="105%" align="center" border="0" cellspacing="0" cellpadding="20" >
         <tr onmouseout="hanerf_stop()" onmouseover="hanerf_start()">
           <td style="padding:10px 20px;width:25%;vertical-align:middle;height:100%">
-            <div class="one" style="display:flex;align-items:center;height:100%">
-              <div class="two" id='hanerf_image'><video  width=100% height=100% muted autoplay loop playsinline>
-              <source src="img/project/hanerf.mp4" type="video/mp4">
+            <div class="one project-media" style="--media-ratio: 480 / 480;">
+              <div class="two" id='hanerf_image'><video width=100% height=100% muted loop playsinline preload="none" data-src="img/project/hanerf.mp4" poster="img/project/hanerf.jpg">
               Your browser does not support the video tag.
               </video></div>
-              <img src='img/project/hanerf.jpg' width="160">
+              <img src='img/project/hanerf.jpg' width="160" loading="lazy" decoding="async">
             </div>
             <script type="text/javascript">
               function hanerf_start() {
-                document.getElementById('hanerf_image').style.opacity = "1";
+                project_video_start('hanerf_image');
               }
 
               function hanerf_stop() {
-                document.getElementById('hanerf_image').style.opacity = "0";
+                project_video_stop('hanerf_image');
               }
               hanerf_stop()
             </script>
@@ -738,64 +897,46 @@
             <p id="magic" class="viewer-title">🪄Created Magic</p>
             <p class="viewer-note">Making cool stuff is my jam — like rebuilding Hogwarts from <i>Harry Potter</i> movies or recreating lovely moments in 3D from my daily photos.
               &#x1F5B1;&#xFE0F;<i>Click on the images below to render 3D, powered by <a href="https://fanegg.github.io/Feat2GS/">Feat2GS</a>.</i>
-            </p>
+           </p>
            <div class="tab-content">
-             <div class="tab-pane active" id="video1">
-               <video width="100%" loop muted playsinline>
-                 <source src="img/magic/hogwarts.mp4" type="video/mp4">
-               </video>
+             <div class="tab-pane active" id="video4">
+              <video width="100%" loop muted playsinline preload="none" data-src="img/magic/paper2.mp4" poster="img/magic/paper2.jpg"></video>
+            </div>
+             <div class="tab-pane" id="video1">
+               <video width="100%" loop muted playsinline preload="none" data-src="img/magic/hogwarts.mp4" poster="img/magic/hogwarts.jpg"></video>
              </div>
              <div class="tab-pane" id="video2">
-               <video width="100%" loop muted playsinline>
-                 <source src="img/magic/hogwarts2.mp4" type="video/mp4">
-               </video>
+               <video width="100%" loop muted playsinline preload="none" data-src="img/magic/hogwarts2.mp4" poster="img/magic/hogwarts2.jpg"></video>
              </div>
              <div class="tab-pane" id="video3">
-               <video width="100%" loop muted playsinline>
-                 <source src="img/magic/paper.mp4" type="video/mp4">
-               </video>
+               <video width="100%" loop muted playsinline preload="none" data-src="img/magic/paper.mp4" poster="img/magic/paper.jpg"></video>
              </div>
-             <div class="tab-pane" id="video4">
-              <video width="100%" loop muted playsinline>
-                <source src="img/magic/paper2.mp4" type="video/mp4">
-              </video>
-            </div>
              <div class="tab-pane" id="video5">
-              <video width="100%" autoplay loop muted playsinline>
-                <source src="img/magic/coffee.mp4" type="video/mp4">
-              </video>
+              <video width="100%" loop muted playsinline preload="none" data-src="img/magic/coffee.mp4" poster="img/magic/coffee.jpg"></video>
             </div>
             <div class="tab-pane" id="video6">
-              <video width="100%" loop muted playsinline>
-                <source src="img/magic/home.mp4" type="video/mp4">
-              </video>
+              <video width="100%" loop muted playsinline preload="none" data-src="img/magic/home.mp4" poster="img/magic/home.jpg"></video>
             </div>
             <div class="tab-pane" id="video7">
-              <video width="100%" loop muted playsinline>
-                <source src="img/magic/yu.mp4" type="video/mp4">
-              </video>
+              <video width="100%" loop muted playsinline preload="none" data-src="img/magic/yu.mp4" poster="img/magic/yu.jpg"></video>
             </div>
             <div class="tab-pane" id="video8">
-              <video width="100%" loop muted playsinline>
-                <source src="img/magic/cy2.mp4" type="video/mp4">
-              </video>
+              <video width="100%" loop muted playsinline preload="none" data-src="img/magic/cy2.mp4" poster="img/magic/cy2.jpg"></video>
             </div>
             <div class="tab-pane" id="video9">
-              <video width="100%" loop muted playsinline>
-                <source src="img/magic/cy.mp4" type="video/mp4">
-              </video>
+              <video width="100%" loop muted playsinline preload="none" data-src="img/magic/cy.mp4" poster="img/magic/cy.jpg"></video>
             </div>
            </div>
           <div class="tab-buttons">
-            <img src="img/magic/hogwarts.jpg" class="tab-button active" data-tab="video1">
-            <img src="img/magic/hogwarts2.jpg" class="tab-button" data-tab="video2">
-            <img src="img/magic/paper.jpg" class="tab-button" data-tab="video3">
-            <img src="img/magic/paper2.jpg" class="tab-button" data-tab="video4">
-            <img src="img/magic/coffee.jpg" class="tab-button" data-tab="video5">
-            <img src="img/magic/home.jpg" class="tab-button" data-tab="video6">
-            <img src="img/magic/yu.jpg" class="tab-button" data-tab="video7">
-            <img src="img/magic/cy2.jpg" class="tab-button" data-tab="video8">
-            <img src="img/magic/cy.jpg" class="tab-button" data-tab="video9">
+            <img src="img/magic/paper2.jpg" class="tab-button active" data-tab="video4" loading="lazy" decoding="async">
+            <img src="img/magic/hogwarts.jpg" class="tab-button" data-tab="video1" loading="lazy" decoding="async">
+            <img src="img/magic/hogwarts2.jpg" class="tab-button" data-tab="video2" loading="lazy" decoding="async">
+            <img src="img/magic/paper.jpg" class="tab-button" data-tab="video3" loading="lazy" decoding="async">
+            <img src="img/magic/coffee.jpg" class="tab-button" data-tab="video5" loading="lazy" decoding="async">
+            <img src="img/magic/home.jpg" class="tab-button" data-tab="video6" loading="lazy" decoding="async">
+            <img src="img/magic/yu.jpg" class="tab-button" data-tab="video7" loading="lazy" decoding="async">
+            <img src="img/magic/cy2.jpg" class="tab-button" data-tab="video8" loading="lazy" decoding="async">
+            <img src="img/magic/cy.jpg" class="tab-button" data-tab="video9" loading="lazy" decoding="async">
           </div>
           </div>
         </td>
@@ -808,9 +949,9 @@
         <br>
         <p align="right">
           <font size="2">
-            Website source code from <a href="https://jonbarron.info/"><font size="2">Jon Barron</font></a> and <a href="https://pengsongyou.github.io/"><font size="2">Songyou Peng</font></a>
-          <br>
-          Last updated: June 2025
+            template adapted from <a href="https://jonbarron.info/"><font size="2">here</font></a> and <a href="https://pengsongyou.github.io/"><font size="2">here</font></a>
+          <!-- <br>
+          Last updated: May 2026 -->
         </font>
         </p>
         </td>
@@ -843,7 +984,7 @@
             video.addEventListener('click', function() {
               if (video.paused) {
                 stopAllVideos();
-                video.play(); 
+                playDeferredVideo(video);
               } else {
                 video.pause();
               }
@@ -864,7 +1005,7 @@
               
               const currentVideo = activePane.querySelector('video');
               if (currentVideo) {
-                currentVideo.play();
+                playDeferredVideo(currentVideo);
               }
             });
           });
