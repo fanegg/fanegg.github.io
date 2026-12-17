@@ -11,12 +11,28 @@
   /* @import url(https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons); */
     /* Color scheme stolen from Sergey Karayev */
     .intro-text {
-        font-size: 15px;
-      }
+      font-size: 15px;
+      text-align: justify;
+      letter-spacing: 0.01em;
+    }
+
+    .intro-education::first-line {
+      letter-spacing: -0.02em;
+    }
+
+    .intro-experience::first-line {
+      letter-spacing: 0.03em;
+    }
 
     .intro-text a {
       font-size: 15px;
     }
+
+    .intro-text a,
+    .intro-text .nowrap {
+      white-space: nowrap;
+    }
+
     a {
     /*color: #b60a1c;*/
     color: #1772d0;
@@ -368,11 +384,12 @@
         <p align="center">
           <name>Yue Chen (陈悦)</name>
         </p>
-        <p class="intro-text">I am a first-year PhD student at <a href="https://en.westlake.edu.cn/">Westlake University</a> and <a href="https://www.zju.edu.cn/english/">Zhejiang University</a>, co-supervised by <a href="https://xiuyuliang.cn/">Yuliang Xiu</a> and <a href="https://virtualhumans.mpi-inf.mpg.de/">Gerard Pons-Moll</a>.
+        <p class="intro-text intro-education">I am a PhD student at <a href="https://en.westlake.edu.cn/">Westlake University</a> and <a href="https://www.zju.edu.cn/english/">Zhejiang University</a>, <span class="nowrap">co-supervised</span> by <a href="https://xiuyuliang.cn/">Yuliang Xiu</a> and <a href="https://virtualhumans.mpi-inf.mpg.de/">Gerard Pons-Moll</a>.
         </p>
-        <p class="intro-text">
-          Currently, I am working closely with <a href="https://apchenstu.github.io/">Anpei Chen</a> at <a href="http://www.inception3d.fun/">Inception3D Lab</a>,
-          and have previously interned at <a href="https://ailab.tencent.com/ailab/en/index/">Tencent AI Lab</a>, working with <a href="https://xuanwangvc.github.io/">Xuan Wang</a>.
+        <p class="intro-text intro-experience">
+          I am currently a Student Researcher at <a href="https://arvr.google.com">Google Zurich</a>, hosted by <a href="https://xuchen-ethz.github.io">Xu&nbsp;Chen</a>.
+          I also work closely with <a href="https://apchenstu.github.io/">Anpei Chen</a> at <a href="http://www.inception3d.fun/">Inception3D Lab</a>.
+          I previously interned at <a href="https://ailab.tencent.com/ailab/en/index/">Tencent AI Lab</a>, working with <a href="https://xuanwangvc.github.io/">Xuan Wang</a>.
           I completed my M.S. at <a href="http://en.xjtu.edu.cn">Xi'an Jiaotong University</a> and my B.S. at <a href="https://en.xmu.edu.cn/">Xiamen University</a>.
         </p>
         <p class="intro-text">Building a living world of magic where anyone can play, interact naturally, and feel as if they truly live there.
@@ -429,16 +446,16 @@
       <table id="nanorelive" class="highlight-project" width="105%" align="center" border="0" cellspacing="0" cellpadding="20">
         <tr onmouseout="project_video_stop('nanorelive_image')" onmouseover="project_video_start('nanorelive_image')">
           <td style="padding:10px 20px;width:25%;vertical-align:middle">
-            <div class="one project-media highlight-media-frame" style="--media-ratio: 832 / 480; height:auto;">
+            <div class="one project-media highlight-media-frame" style="--media-ratio: 16 / 9; height:auto;">
               <div class="two" id="nanorelive_image" style="opacity:0">
-                <video width="100%" height="100%" muted loop playsinline preload="none" data-src="img/project/nanorelive.mp4" poster="img/project/nanorelive.jpg" aria-label="NanoRelive camera replay of two cats in a meadow"></video>
+                <video width="100%" height="100%" muted loop playsinline preload="none" data-src="img/project/nanorelive-demo.mp4" poster="img/project/nanorelive-demo.jpg" aria-label="NanoRelive Christmas trailer showing viewpoint changes, bullet time and object editing on a retro computer"></video>
               </div>
-              <img src="img/project/nanorelive.jpg" alt="Two cats among yellow flowers" width="160" loading="lazy" decoding="async">
+              <img src="img/project/nanorelive-demo.jpg" alt="A snowy lakeside scene on a retro computer beside a Christmas tree" width="160" loading="lazy" decoding="async">
             </div>
           </td>
           <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
             <a href="https://fanegg.github.io/nanorelive-page">
-              <img src="img/project/nanorelive_icon.svg" alt="" style="height:20px; vertical-align:bottom;" loading="lazy" decoding="async">
+              <picture><source media="(prefers-reduced-motion: reduce)" srcset="img/project/nanorelive_icon.svg"><img src="img/project/nanorelive-animated.webp" alt="" width="20" height="20" style="vertical-align:bottom;" loading="lazy" decoding="async"></picture>
               <papertitle>NanoRelive: Interactive Video Replay in Real Time</papertitle>
             </a>
             <br>
@@ -448,15 +465,62 @@
             <a href="https://virtualhumans.mpi-inf.mpg.de">Gerard Pons-Moll</a>,
             <a href="https://xiuyuliang.cn">Yuliang Xiu</a>
             <br>
-            <i>arXiv preprint, 2026</i>
-            <div align="center" class="project-links">
+            <i>arXiv, 2026</i>
+            <br>
+            <div align=center class="project-links">
               <a href="https://fanegg.github.io/nanorelive-page">project page</a> |
               <a href="https://arxiv.org/abs/2612.27224">arXiv</a> |
-              <a href="https://github.com/fanegg/NanoRelive">code</a> |
-              <a href="https://huggingface.co/faneggg/NanoRelive">model</a> |
-              <a href="https://fanegg.github.io/nanorelive-page/play">live demo</a>
+              <a href="https://fanegg.github.io/nanorelive-page/play" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/%20Interactive-Demo-B78032" alt="Interactive Demo" loading="lazy" decoding="async"></a>
+              <iframe title="NanoRelive code on GitHub"
+              src="https://ghbtns.com/github-btn.html?user=fanegg&repo=NanoRelive&type=star&count=true&size=small"
+              frameborder="0"
+              scrolling="0"
+              width="100"
+              height="20"
+              ><a href="https://github.com/fanegg/NanoRelive">Code</a></iframe>
             </div>
-            <p>Move the camera, revisit a moment, and edit objects in a recorded video in real time.</p>
+            <p>Turn a real captured video into a playable world you can explore and edit in real time.</p>
+          </td>
+        </tr>
+      </table>
+
+      <table id="loopvim" class="highlight-project" width="105%" align="center" border="0" cellspacing="0" cellpadding="20">
+        <tr onmouseout="project_video_stop('loopvim_image')" onmouseover="project_video_start('loopvim_image')">
+          <td style="padding:10px 20px;width:25%;vertical-align:middle">
+            <div class="one project-media highlight-media-frame" style="--media-ratio: 16 / 9; height:auto;">
+              <div class="two" id="loopvim_image" style="opacity:0">
+                <video width="100%" height="100%" muted loop playsinline preload="none" data-src="img/project/loopvim.mp4" poster="img/project/loopvim.jpg" aria-label="LoopViM library reconstruction at different reasoning budgets"></video>
+              </div>
+              <img src="img/project/loopvim.jpg" alt="Overhead view of the circular library reconstruction with colored camera poses" width="160" loading="lazy" decoding="async">
+            </div>
+          </td>
+          <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
+            <a href="https://rover-xingyu.github.io/LoopViM">
+              <picture><source media="(prefers-reduced-motion: reduce)" srcset="img/project/loopvim_icon.svg"><img src="img/project/loopvim-animated.webp" alt="" width="20" height="20" style="vertical-align:bottom;" loading="lazy" decoding="async"></picture>
+              <papertitle>LoopViM: Looped Visual Memory Transformer</papertitle>
+            </a>
+            <br>
+            <a href="https://rover-xingyu.github.io">Xingyu Chen</a>,
+            <strong>Yue Chen</strong>,
+            <a href="https://gaohchen.github.io">Huachen Gao</a>,
+            <a href="https://mabaorui.github.io">Baorui Ma</a>,
+            <a href="https://www.cvlibs.net">Andreas Geiger</a>,
+            <a href="https://apchenstu.github.io">Anpei Chen</a>
+            <br>
+            <i>arXiv, 2026</i>
+            <br>
+            <div align=center class="project-links">
+              <a href="https://rover-xingyu.github.io/LoopViM">project page</a> |
+              <a href="https://arxiv.org/abs/2612.11715">arXiv</a> |
+              <iframe title="LoopViM code on GitHub"
+              src="https://ghbtns.com/github-btn.html?user=Inception3D&repo=LoopViM&type=star&count=true&size=small"
+              frameborder="0"
+              scrolling="0"
+              width="100"
+              height="20"
+              ><a href="https://github.com/Inception3D/LoopViM">Code</a></iframe>
+            </div>
+            <p>Think deeper with cheaper loops over a compact working memory for spatial reasoning.</p>
           </td>
         </tr>
       </table>
