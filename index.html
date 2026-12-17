@@ -33,6 +33,20 @@
       white-space: nowrap;
     }
 
+    @media (max-width: 850px), (pointer: coarse) {
+      .intro-text {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+
+      /* Keep word gaps bounded even when a larger font moves a whole university name. */
+      .intro-education {
+        text-align: start;
+        letter-spacing: -0.02em;
+        word-spacing: 0.07em;
+      }
+    }
+
     a {
     /*color: #b60a1c;*/
     color: #1772d0;
